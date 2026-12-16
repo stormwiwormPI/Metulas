@@ -11,9 +11,10 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
 - **1:1 Firmware v41 Files App:** Rebuilt from the original Quest firmware with **Recent**, **Media**, **Downloads**, **Synced**, and **File location → This headset**, live search, Sort by (`Newest`, `Oldest`, `Largest`, `Smallest`, `Name`), Filter (`All`, `Photos`, `Videos`, `APKs`, `Folders`), Grid/List view, sharper v41 button corners, direct `.apk` installation, and working three-dots (`⋯` / `⋮`) context menus (Install APK, Open/Play, Sync, Share, Rename, File Details, and Permanent Delete confirmation).
 - **Real Headset Brightness & System-Wide Red Mute Button:** Quick Settings and `Settings › System › Display` sliders now adjust your headset's real hardware display brightness. Added the firmware **Mute Microphone** toggle in Quick Settings (turns red when muted) that actually mutes your mic system-wide in games, Parties, and screen recordings.
 - **Direct Headset-to-Headset Party Calling, Live PFP Sync & Long Multi-Line Chat:** Internet Party voice calls now automatically connect **directly headset-to-headset** (full 16 kHz voice with lower latency and no relay overload), with seamless automatic fallback for strict networks and **full backwards compatibility** when calling users on older Metulas versions. Also fixed Party Leader voice transmission, added live profile photo syncing across all users in People, and upgraded chat messages to multi-line wrapped scrollable bubbles (up to 1,000 characters, no more `...` cutoff).
+- **Complete Setup Permissions & Zero-Command Controller Battery:** First-time Welcome setup now includes all Security permissions upfront (Usage Access, All Files Access, Display Over Other Apps, Notification Access, and Modify System Settings). Removed the Controller Battery ADB permission entry and added zero-command detection (OpenXR battery extension, `/sys/class/power_supply`, `InputDevice`, Bluetooth GATT, and `com.oculus.os.platform`).
 - **Browser Hold-Trigger Image Download & Built-in 6DoF WebXR:** Hold trigger on any image in the v41 Browser to download it straight to `Downloads/` (or open in a new tab), alongside firmware-authentic New Tab & Private Mode start pages and the built-in zero-copy 6DoF WebXR runtime (including itch.io, HeyVR, Construct Arcade, and Moon Rider).
-- **Quest 3 / 3S Native Support & Firmware Polish:** Added native **Quest 3 / 3S Touch Plus** and **Quest Pro Touch Pro** OpenXR controller profiles, Quest 3 90 Hz swapchain tuning, multi-source controller battery reading in Quick Settings, firmware grey-box Settings dropdowns (`OCSelect` / `OCDropdown`), direct Notification Access shortcut, and cleaner UI without unnecessary button toasts.
-- **Instant Resume → Meta Button & Clean Installer Return:** Fixed pressing the Meta/Quest button after clicking Resume, eliminated multi-flash black screens when opening Metulas in-game, and fixed permission & APK install/uninstall dialogs so they never close early and return cleanly to Metulas when finished.
+- **Quest 3 / 3S Native Support & Firmware Polish:** Added native **Quest 3 / 3S Touch Plus** and **Quest Pro Touch Pro** OpenXR controller profiles, Quest 3 90 Hz swapchain tuning, firmware grey-box Settings dropdowns (`OCSelect` / `OCDropdown`), direct Notification Access shortcut, and cleaner UI without unnecessary button toasts.
+- **Instant Resume → Meta Button & Clean Installer Return:** Fixed pressing the Meta/Quest button after clicking Resume, eliminated multi-flash black screens when opening Metulas in-game, prevented the headset's Meta menu from lingering when pressing the Meta button, and fixed permission & APK install/uninstall dialogs so they never close early and return cleanly to Metulas when finished.
 
 ## What It Can Do
 
@@ -41,9 +42,8 @@ Because Metulas runs as a standard user app rather than replacing Horizon OS, An
    ```bash
    adb install -r Metulas.apk
    ```
-3. *(Optional)* Grant hardware brightness, controller battery, and fast Meta-button permissions via ADB:
+3. *(Optional)* Grant hardware brightness and fast Meta-button log access via ADB (all standard permissions can also be allowed in-headset during setup):
    ```bash
    adb shell appops set com.v40port.shell WRITE_SETTINGS allow
-   adb shell pm grant com.v40port.shell android.permission.DUMP
    adb shell pm grant com.v40port.shell android.permission.READ_LOGS
    ```
