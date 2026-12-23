@@ -2,43 +2,44 @@
 
 Made by **stormie** (`@s.edits.storm` on TikTok)
 
-`Metulas.apk` brings back the classic Oculus Quest v40/v41/v44 home environment and interface as a standalone VR app that runs on top of your headset's current system software.
+`Metulas.apk` brings back the classic Oculus Quest v40/v41/v44 **and** Meta Quest v57 home environments and interfaces as a standalone VR app that runs on top of your headset's current system software.
 
 **Supported Headsets:** Quest 1, Quest 2, Quest Pro, Quest 3, Quest 3S  
 **Package ID:** `com.stormwiwormpi.metulas`
 
-## What's New in v9
+## What's New in v11
 
-- **Plugins APK Importer & True In-Game 3D Metulas Menu:**
-  - Import any Android 2D, WebXR, or VR `.apk` directly into Metulas via **App Library › Plugins › Import APK**.
-  - On-device OpenXR & legacy VrApi APK patcher (both 64-bit `arm64-v8a` and 32-bit `armeabi-v7a`) injects Metulas's compositor shim with 72 Hz delta-RLE streaming, full 3D Metulas controllers, translucent VrShell hands, haptics, window/dock dragging, and seamless 3-dot game-load curtain.
-  - Press the **Left Menu (`☰`)** or **Meta** button inside patched games to open the real interactive Metulas 3D Menu right inside the game, while normal retail games continue to open Metulas cleanly in passthrough.
-  - Patched games stay organized strictly inside the **Plugins** tab, with one-tap **Uninstall App** and **Remove from Plugins**, and include a Metulas-only runtime lock.
-- **Store Upgrades (SideQuest + Direct itch.io Install & Search):**
-  - Full-bleed **Store Product Pages** with hero artwork rendered behind the curved Store window, matching v41 Store colors and proportions, plus a shortcut to open the official Meta Store.
-  - Built-in **itch.io** Store category with live search and direct APK resolution & background installation (automatically unpacking `.apk` files even from `.zip` uploads).
-- **Custom Game Thumbnails & Revert:**
-  - Open the `⋮` menu on any game in **App Library** or **Plugins** and select **Change thumbnail** to pick any custom image from your headset, or **Revert thumbnail** to restore the original Store artwork.
-- **All 6 Classic & Modern Controllers + Volumetric Hand-Tracking Teardrops:**
-  - Select from **Quest 2**, **Quest 1**, **Quest 3 / 3S**, **Quest Pro**, **Rift CV1**, and **Oculus Go** controllers in **Settings › Personalization** with accurate sizing and finger placement.
-  - Upgraded hand tracking with true 3D volumetric pinch teardrops aimed along the pointer ray, translucent VrShell hands, and accurate Meta Quest depth-compensated laser pointer & cursor dot sizing.
-- **Real Refresh Rate, Date & Time, Accessibility & Grey Passthrough:**
-  - Real OpenXR hardware refresh rate selector (`72 / 80 / 90 / 120 Hz`).
-  - Authentic v41 **Date & Time** calendar/clock pickers, **Accessibility** settings (color correction filters, mono audio, L/R balance, text size, controller remapping, screen reader), **Greyscale Passthrough** toggle in Boundary settings, and the updated classic startup sound.
-- **Hardened Release Build & Stability Fixes:**
-  - Full `M4X1` asset vault encryption across models, textures, shims, and browser assets, tightened R8 bytecode obfuscation, stripped hidden-visibility native libraries, and dual Java + native signing-certificate integrity verification.
-  - Capped open windows to 2 with Resume always centered, fixed environment preview thumbnails, eliminated menu animation stutter and RAM leaks while playing games, and fixed passthrough edge seams.
+- **Dual Firmware Menu Versions (`v44 Classic` & `v57 Meta Quest`):**
+  - Switch between authentic **v44 Classic (2022)** and **v57 Meta Quest (2023)** in **Settings → Personalization → Menu Version** (Metulas cleanly restarts to apply the chosen firmware version across Home and the In-Game Patched Menu).
+  - Real extracted **v57 firmware assets**: 48 vector system icons, authentic v57 audio mapping (`ui_sounds_experimental.json`, `kb_hover.ogg`, `sfx_scroll.ogg`, `sv_swipe.ogg`), hollow ring-fill cursor dot, spring animations, and balanced `17dp` dock corners with smaller `24.5dp` rounded squircle icons.
+  - Kept **v44 Classic** pure without unwanted v57-only UI chrome, while fixing v44 **Switch View** so it transitions smoothly without resetting your view and adding **Manage Storage** to both v44 and v57.
+- **Rebuilt v57 System Apps & Standalone Call Pill:**
+  - Recreated v57 **Keyboard** (firmware sounds + spring key rebound), **Files** (minimal header + borderless 3-column grid), **Settings** (compact 4×4 grid), **Camera** (Recents with View All + AAC microphone recording), **People** (chat photos, unsend, group links & app invites), **Store**, **Browser**, and **Resume/Quit** top-bar menu.
+  - Detached the **Active / Incoming Call Pill** into its own standalone floating panel cleanly below the dock so it never clips or mixes with other windows, moving with the Universal Menu by default and draggable anywhere.
+- **Hand Tracking, Direct Touch & Spherical Workspace Anchoring:**
+  - Added genuine baked `pinch_arrow.bin` GPU morph-target teardrops.
+  - **Direct Touch ("Tablet Mode")** for both bare hands and controller hands with a soft half-transparent fingertip dot, physical surface stop so hands don't poke through windows, and anti-slip click stabilization.
+  - Fixed the frosted bezel white fade spotlight orientation, made bottom fade shadows independent per window, added bare-hand pinch grabbing anywhere along the bottom fade bar / bezel, and anchored all windows & dock rigidly on a sphere centered at your eyes with free forward/backward dragging and a close comfort barrier.
+  - Soft white-wash head-proximity feedback when leaning close to panels.
+- **Real Environment Teleportation & Barriers:**
+  - Builds a lightweight 64×64 XZ floor & wall collision grid straight from each environment's `scene.bin` mesh (all built-in and custom environments).
+  - Smooth uniform-width parabolic arc reaches anywhere walkable in the environment, turns **red with an X** and blocks teleporting on walls, barriers, cliffs, or void, updates elevation to match the floor, and plays the firmware `sv_swipe.ogg` swoosh sound.
+- **Working Quest 2 Voice Commands:**
+  - Bound directly to Meta Quest's `com.oculus.systemintelligence` speech recognizer with live partial transcripts and instant activation from the Quick Settings **Voice Commands** tile.
+  - Supports opening built-in pages or any installed app, Go Home, Reset View, Take Photo, Record/Stop Video, Passthrough, Night Mode, Do Not Disturb, Mute/Unmute, Hand Tracking, Switch View (Near/Far), Volume/Brightness adjustments, Time, Battery, Environment switching, Menu Version switching, and Store/Web search.
+- **Hardened Release Build:**
+  - Packed and encrypted all bundled assets into a single opaque `assets/m.pak` container (`M4P1`), shortened `res/` paths, R8 shrinking/obfuscation, and stripped native libraries.
 
 ## What It Can Do
 
-- **Boot & Home Environments:** Classic Oculus boot screen and startup sound before loading into the v44 **Bubbles** environment or custom `.glb`/`.gltf` environments, with optional 3D Meta Avatar & planar-reflection Home Mirror.
-- **Universal Menu (Dock):** Time, profile photo, battery, Wi-Fi, notifications, Explore, Store, People (with unread badge), Sharing, recent/pinned apps, live Party / Messenger call bar, and App Library.
+- **Boot & Home Environments:** Classic Oculus boot screen and startup sound before loading into built-in or custom `.glb`/`.gltf` environments, with real mesh-based free-form teleportation and optional 3D Meta Avatar & planar-reflection Home Mirror.
+- **Universal Menu (Dock):** Switchable **v44 Classic** or **v57 Meta Quest** dock with time, profile photo, battery, Wi-Fi, notifications, Search, Explore / Horizon Feed, Store, People (with unread badge), Camera / Sharing, recent/pinned apps, standalone floating Party / Messenger call pill, and App Library.
 - **Multi-Account & Profile:** Switch between up to 4 isolated local headset accounts, customize Display Name, `@username`, Bio, Profile Photo, and 3D Meta Avatar (32 presets with live mirror preview), and control per-account App Sharing.
 - **Store (SideQuest + itch.io):** Browse Games, Apps, Entertainment, Homes, itch.io, and Wishlist with live search, voice search, filter sidebar, full hero backdrop product pages, and direct background APK installation.
-- **App Library & Plugins:** v41/v44 app tiles with cached 16:9 banners, custom thumbnail replacement & revert, Recent/Name sorting, filtering (All, Oculus apps, Installed, Not installed, Unknown Sources, Plugins), on-device APK patching for in-game 3D Metulas Menu, and in-VR keyboard search.
-- **People, Messenger & HD VR Calls:** Unique `@username` registry, global user discovery, synced profile photos, full v44 Messenger, persistent background **24 kHz HD** Party & Messenger calls (P2P + relay fallback), live Screen Sharing, and Invite to Game.
-- **Quick Settings & Settings:** Real hardware brightness & volume sliders, system-wide red **Mute Microphone**, headset & controller battery, Switch View, Passthrough (color or greyscale), Night Display, Do Not Disturb, Photo/Video capture, Hand Tracking, **Adjust Height**, real `72–120 Hz` refresh rate, Date & Time, Accessibility, Storage breakdown, and classic v44 Settings.
-- **Files, Browser (with 6DoF WebXR) & Sharing:** 1:1 v41 Files app with APK install & `⋮` menus, v41 Browser with spatial audio, Private Mode, real game thumbnails, and 6DoF WebXR support, plus photo/video capture saved to `Oculus/Screenshots` and `Oculus/VideoShots`.
+- **App Library & Experimental Patching:** App tiles with cached 16:9 banners, custom thumbnail replacement & revert, Recent/Name sorting, filtering (All, Oculus apps, Installed, Not installed, Unknown Sources), **Patch for in-game menu (Buggy)** in the `⋮` menu with one-tap **Unpatch**, and in-VR keyboard & voice search.
+- **People, Messenger & HD VR Calls:** Unique `@username` registry, global user discovery, synced profile photos, Messenger with image messages/unsend, persistent background **24 kHz HD** Party & Messenger calls (P2P + relay fallback), live Screen Sharing, group links, and Invite to Game.
+- **Quick Settings, Voice Commands & Settings:** Real hardware brightness & volume sliders, system-wide red **Mute Microphone**, headset & controller battery, **Voice Commands**, Switch View (Near/Far), Passthrough (color or greyscale), Night Display, Do Not Disturb, Photo/Video capture (with mic audio), Hand Tracking, **Menu Version (v44 / v57)**, **Adjust Height**, real `72–120 Hz` refresh rate, Date & Time, Accessibility, and **Manage Storage** breakdown.
+- **Files, Browser (with 6DoF WebXR) & Camera:** v44 and v57 Files views with APK install & `⋮` menus, Browser with spatial audio, Private Mode, RFC 5987 download naming, real game thumbnails, and 6DoF WebXR support, plus photo/video capture saved to `Oculus/Screenshots` and `Oculus/VideoShots`.
 - **Auto-Start (Optional):** Can launch automatically on headset boot (requires "Display over other apps").
 
 ## How to Install & Use
