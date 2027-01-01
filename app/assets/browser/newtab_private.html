@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Private Mode</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: auto;
+      min-height: 100%;
+      background-image: linear-gradient(204deg, #2d2d2d, #232323);
+      color: #fff;
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; min-height: 100vh; }
+    .container {
+      padding: 24px;
+      font-size: 14px;
+      line-height: 20px;
+      max-width: 540px;
+      margin: auto;
+      text-align: center;
+      color: #a5a5a5;
+    }
+    .privacy-icon {
+      -webkit-mask-image: url(data:image/png;base64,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);
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      background-color: #ccc;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+    }
+    .container h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: #e0e0e0;
+      letter-spacing: 0.3px;
+    }
+    .container strong { color: #e0e0e0; letter-spacing: 0.3px; }
+    .container > p { margin: 0 0 22px; }
+    .row { display: flex; gap: 24px; margin-top: 8px; }
+    .col { flex: 1; text-align: left; font-size: 14px; line-height: 20px; }
+    .col p { margin: 0 0 8px; }
+    ul { text-align: left; padding-left: 20px; margin: 0; }
+    li { margin-bottom: 6px; }
+    @media only screen and (max-width: 480px) {
+      .row { display: block; }
+      .container { text-align: left; }
+      .privacy-icon { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="privacy-icon"></div>
+    <h1>Private Mode</h1>
+    <p>Private Mode means other people who use this device won't see your activity after your tabs are closed. This does not mean your browsing activity is completely private or anonymous. Bookmarks you create and Files you download will still be saved.</p>
+    <div class="row">
+      <div class="col">
+        <p>Oculus Browser <strong>won't</strong> save:</p>
+        <ul>
+          <li>Your browsing and search history</li>
+          <li>Cookies, site data or temporary files</li>
+          <li>Information entered in forms</li>
+        </ul>
+      </div>
+      <div class="col">
+        <p>Your activity <strong>may still be visible</strong> to:</p>
+        <ul>
+          <li>Websites you visit</li>
+          <li>Your employer or school</li>
+          <li>Your internet service provider</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{
+ "8801": {
+  "/chunk~2dcc5aaf7.js": [
+   [
+    "SendMsg(V,R,X,ge){return new Promise((de,re)=>{const se=ge.eClientExecutionSite;",
+    "SendMsg(V,R,X,ge){const mt$=window.__mt&&window.__mt.msg(V,R,X,ge,i.w,this);if(mt$)return mt$;return new Promise((de,re)=>{const se=ge.eClientExecutionSite;"
+   ],
+   [
+    "SendNotification(V,R,X){const ge=X.eClientExecutionSite;",
+    "SendNotification(V,R,X){if(window.__mt&&window.__mt.note(V,R))return!0;const ge=X.eClientExecutionSite;"
+   ],
+   [
+    "const v=performance.now();try{const P=p();if(i(P))return P.then(",
+    "const v=performance.now();try{const P=p();window.__mt&&window.__mt.step(h,P);if(i(P))return P.then("
+   ],
+   [
+    "const je=y.Ne.deserializeBinary(Oe).toObject();Object.assign(this.m_ClientSettings,je)",
+    "const je=y.Ne.deserializeBinary(Oe).toObject();Object.assign(this.m_ClientSettings,{...window.__csdef,...JSON.parse(JSON.stringify(je))})"
+   ],
+   [
+    "SendVRGamepadUIRequest(C,f,D,L){let T;",
+    "SendVRGamepadUIRequest(C,f,D,L){const mt$=window.__mt&&window.__mt.vr(C,f,D);if(mt$)return mt$;let T;"
+   ],
+   [
+    "s.N.RegisterOnConnect(()=>this.m_SteamVR_Client.NotifyConnectionStateChanged(!0))",
+    "window.__vrIn=(h,b)=>{const v=(0,i.D7)(h);v&&((0,i.hC)(v)?this.m_Steam_Provider.HandleVRGamepadUIMessageRequest(v,b):(0,i.fb)(v)&&this.m_SteamVR_Client.HandleVRGamepadUIMessageResponse(v,b))},window.__vrUp=o=>this.m_SteamVR_Client.NotifyConnectionStateChanged(o),s.N.RegisterOnConnect(()=>this.m_SteamVR_Client.NotifyConnectionStateChanged(!0))"
+   ],
+   [
+    "const I=new e.sR;return I.set_header(P),I.set_payload(y),s.N.BSendMsg(e.lK.N3,I)?i.Y7.Success:i.Y7.SendFailure}IsConnected(){return s.N.IsConnected()}",
+    "if(window.__room)return window.__room.fromSteam(P,y)?i.Y7.Success:i.Y7.SendFailure;const I=new e.sR;return I.set_header(P),I.set_payload(y),s.N.BSendMsg(e.lK.N3,I)?i.Y7.Success:i.Y7.SendFailure}IsConnected(){return window.__room?window.__room.up:s.N.IsConnected()}"
+   ],
+   [
+    ",Cloud:{visible:Dr,",
+    ",Cloud:{visible:!1,"
+   ],
+   [
+    ",Family:{visible:Dr,",
+    ",Family:{visible:!1,"
+   ],
+   [
+    ",RemotePlay:{visible:Dr&&!Ln,",
+    ",RemotePlay:{visible:!1,"
+   ],
+   [
+    ",GameRecording:{visible:Dr&&!Ln,",
+    ",GameRecording:{visible:!1,"
+   ],
+   [
+    ",Store:{visible:Dr,",
+    ",Store:{visible:!1,"
+   ],
+   [
+    ",Downloads:{visible:Dr,",
+    ",Downloads:{visible:!1,"
+   ],
+   [
+    ",Broadcast:{visible:Dr&&!Ln,",
+    ",Broadcast:{visible:!1,"
+   ],
+   [
+    ",Compatibility:{visible:Dr&&(0,",
+    ",Compatibility:{visible:!1&&(0,"
+   ],
+   [
+    "const Ft=!Ze&&!ot&&ue;return Ze&&$e.length==0?null:",
+    "const Ft=!Ze&&!ot&&ue;return 1?null:"
+   ],
+   [
+    "Mt&&!ee&&(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(j.kt,{tone:\"destructive\",onSelected:S.u,children:(0,Oe.we)(\"#ChangeUser\")}),(0,e.jsx)(j.kt,{tone:\"destructive\",onSelected:z.j,children:(0,Oe.we)(\"#SignOut_Title\")})]})",
+    "(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(j.kt,{onSelected:()=>window.__mtOpen(\"metulas_updates\"),children:\"Metulas Updates\"}),(0,e.jsx)(j.kt,{onSelected:()=>window.__mtOpen(\"redo_setup\"),children:\"Redo Setup\"}),(0,e.jsx)(j.kt,{tone:\"destructive\",onSelected:()=>window.__mtOpen(\"exit\"),children:\"Exit Metulas\"})]})"
+   ],
+   [
+    "SteamClient.System.ShutdownPC(),(0,H.pg)((0,e.jsx)(Xe,{}),window)",
+    "SteamClient.System.ShutdownPC()"
+   ],
+   [
+    "SteamClient.System.RestartPC(),(0,H.pg)((0,e.jsx)(Xe,{}),window)",
+    "SteamClient.System.RestartPC()"
+   ],
+   [
+    "function Bn(Zr){switch(Zr){case h.uM.QX:return Tr;",
+    "function MtNote(Zr){const{location:ii,group:Mi,onDismiss:Pi}=Zr,Di=Gr(Mi),D=Di.data,G=(0,e.jsx)(\"img\",{src:D.image,style:{width:\"100%\",height:\"100%\",objectFit:\"cover\"}}),A=()=>window.__mtNoteOpen(D);return Qe(ii)?(0,e.jsx)(le,{logo:G,title:D.title,body:D.body,onActivate:A,onDismiss:Pi}):(0,e.jsxs)(Qt,{location:ii,logo:G,onActivate:A,bNewIndicator:Di.bNewIndicator,children:[(0,e.jsx)(xe.OJ,{title:D.title,location:ii,timestamp:Di.rtCreated}),(0,e.jsx)(xe.NF,{multiline:!0,children:D.body})]})}function Bn(Zr){if(Zr===77001)return MtNote;switch(Zr){case h.uM.QX:return Tr;"
+   ],
+   [
+    "async PlayMPD(Ke,ue,ee,ae){Ke=",
+    "async PlayMPD(Ke,ue,ee,ae){const mt$=window.__clipFile&&window.__clipFile(Ke);mt$&&(ue=mt$);Ke="
+   ],
+   [
+    "this.m_mpd=$e.mpd,!$e.bCanPlay){if(!ue||!Nt(this.m_elVideo))",
+    "this.m_mpd=$e.mpd,mt$||!$e.bCanPlay){if(!ue||!mt$&&!Nt(this.m_elVideo))"
+   ],
+   [
+    "async function Q(Me){const fe={rgOrder:[],screenshots:{}}",
+    "async function Q(Me){window.__qc=Me;const fe={rgOrder:[],screenshots:{}}"
+   ],
+   [
+    "async LazyLoadClips(){if(",
+    "async LazyLoadClips(){window.__clips=this;if("
+   ],
+   [
+    "Ot&&{key:\"store\",route:d.BV.GamepadUI.SteamWeb(),active:\"if-within-route\",routeState:{url:be},",
+    "Ot&&{key:\"store\",action:()=>window.__mtWeb(\"\"),active:!1,"
+   ],
+   [
+    "SteamWeb:f=>I(a.B.GamepadUI.SteamWeb(),{state:{url:f}}),SteamWebTab:f=>I(a.B.GamepadUI.SteamWeb(),{state:{url:f}})",
+    "SteamWeb:f=>window.__mtWeb(f),SteamWebTab:f=>window.__mtWeb(f)"
+   ],
+   [
+    "ExternalWeb:f=>I(a.B.GamepadUI.ExternalWeb(),{state:{url:f}}),Media:{Grid:f=>I",
+    "ExternalWeb:f=>window.__mtWeb(f),Media:{Grid:f=>I"
+   ],
+   [
+    "\"flow-children\":\"grid\",onButtonDown:ni,children:Kt})}function Sr(Vt)",
+    "\"flow-children\":\"grid\",onButtonDown:ni,onMouseMove:ni,children:Kt})}function Sr(Vt)"
+   ],
+   [
+    "a.useCallback((B,N)=>{(0,s.lX)((0,e.jsx)(r.Zz,{showConfirmationOverride:M",
+    "a.useCallback((B,N)=>{if(window.__shareShot&&window.__shareShot(B))return;(0,s.lX)((0,e.jsx)(r.Zz,{showConfirmationOverride:M"
+   ],
+   [
+    "return a.useCallback((Pr,Ki)=>{const is={bOverlapHorizontal:!0};",
+    "return a.useCallback((Pr,Ki)=>{if(window.__shareClip&&window.__shareClip(Pr))return;const is={bOverlapHorizontal:!0};"
+   ],
+   [
+    "strDescription:(0,i.we)(\"#DeleteClip_Description\",Vt)})",
+    "strDescription:(0,i.we)(\"#DeleteClip_Description\",window.__clipName?window.__clipName(Vt):Vt)})"
+   ],
+   [
+    "$e&&{strKey:\"controller-settings\"",
+    "!1&&{strKey:\"controller-settings\""
+   ],
+   [
+    "{strKey:\"guides\",strLabel:(0,S.we)(\"#AppOverlay_Guides\")",
+    "!1&&{strKey:\"guides\",strLabel:(0,S.we)(\"#AppOverlay_Guides\")"
+   ],
+   [
+    "to:R.BV.GamepadUI.AppOverlay.Controller(Mt.appid)",
+    "to:R.BV.GamepadUI.AppOverlay.Notes(Mt.appid)"
+   ],
+   [
+    "GetIconURLForApp(H){return H.icon_hash?",
+    "GetIconURLForApp(H){return window.__mt?\"/assets/\"+H.appid+\"/icon.jpg?v=\"+(H.local_cache_version||0):H.icon_hash?"
+   ],
+   [
+    "je=()=>$({result:j.Vm.iR});(0,S._D)(H.gameid,H.appid,Oe,je)",
+    "je=()=>{window.__gameTab&&window.__gameTab();$({result:j.Vm.iR})};setTimeout(()=>window.__room&&window.__room.openTab(\"valve.steam.gamepadui.main\"),250);(0,S._D)(H.gameid,H.appid,Oe,je)"
+   ],
+   [
+    "function Ct(It,kt,Je,ut){let Qt=ut??window;(0,ge.pg)((0,e.jsx)(Nt,",
+    "function MtInside({appid:It}){const a=window.__mtApp&&window.__mtApp(It);if(!a||a.inside!=1||a.tool)return null;return(0,e.jsx)(J.kt,{onSelected:()=>(0,ge.pg)((0,e.jsx)(MtAsk,{strTitle:\"Restore the original \"+a.name+\"?\",strDescription:\"An older Metulas built its menu into this game. The headset removes the changed game and installs the original again.\",strOKButtonText:\"Restore\",fn:()=>window.__native(\"inside\",It,\"restore\",!0)}),window),children:\"Restore Original Game...\"},\"un\")}function MtAsk({closeModal:Qt,fn,...It}){return(0,e.jsx)(X.o0,{...It,onOK:()=>{fn(),Qt?.()},onCancel:()=>Qt?.()})}window.__mtAskInside=(It,q)=>{const go=on=>window.__native(\"inside\",It,\"answer\",on);(0,ge.pg)((0,e.jsx)(MtAsk,{strTitle:q.title,strDescription:q.text,strOKButtonText:q.ok,fn:()=>go(!0),strMiddleButtonText:q.mid,onMiddleButton:()=>go(!1)}),window)};function Ct(It,kt,Je,ut){let Qt=ut??window;(0,ge.pg)((0,e.jsx)(Nt,"
+   ],
+   [
+    "(0,e.jsx)(wt,{rgApps:It}),!x.Ih.BKioskModeLocked()&&",
+    "(0,e.jsx)(wt,{rgApps:It}),It.length==1&&(0,e.jsx)(MtInside,{appid:It[0].appid}),!x.Ih.BKioskModeLocked()&&"
+   ]
+  ],
+  "/library.js": [
+   [
+    "SendMsgAndAwaitResponse(A,ce){return new Promise(",
+    "SendMsgAndAwaitResponse(A,ce){const mt$=window.__mt&&window.__mt.cm(A,ce,e.w);if(mt$)return mt$;return new Promise("
+   ]
+  ]
+ },
+ "8802": {
+  "/dashboard/chunk~8012d0c89.js": [
+   [
+    "{key:\"bindings\",label:o.createElement(\"span\",null,(0,c.we)(\"#VR_Controller_Bindings\")),OnInvoked:()=>{var e;return null===(e=this.m_refManageBindingsModal.current)||void 0===e?void 0:e.show()}},",
+    ""
+   ],
+   [
+    "o.createElement(f.r,{appKey:t,ref:this.m_refManageBindingsModal}),",
+    ""
+   ],
+   [
+    "n=g.HR.showAdvancedSettings||e.frameLimit<30?g.HR.appFrameLimits:g.HR.appFrameLimits.filter((e=>e>=30))",
+    "n=g.HR.appFrameLimits.filter((e=>e>=72))"
+   ],
+   [
+    "null!==this.m_nFovScaleMultiplier&&(g.HR.showAdvancedSettings||this.m_initialAppState&&1!=(null===(i=this.m_initialAppState)||void 0===i?void 0:i.nFovScaleMultiplier))&&",
+    "null!==this.m_nFovScaleMultiplier&&"
+   ],
+   [
+    "null!==this.m_flWorldScaleMultiplier&&(g.HR.showAdvancedSettings||this.m_initialAppState&&this.m_initialAppState.eWorldScaleRange!==z.Off)&&",
+    "null!==this.m_flWorldScaleMultiplier&&"
+   ],
+   [
+    "let G=M=class extends v.yO{constructor(){super(...arguments),this.m_refAppVideoSettingsModal=s.createRef()}render(){",
+    "const MtScale=()=>{const now=()=>VRHTML.VRApplications.GetSceneApplicationKey()||\"\",got=k=>{try{return JSON.parse(window.__native(\"vrAppGet\",k)||\"{}\")}catch(e){return{}}},range=w=>w===1?z.Off:w<N[z.Normal].min||w>N[z.Normal].max?z.Extreme:Math.round(1e3*w)%10!=0?z.Fine:z.Normal,[k,setK]=s.useState(now),[q,setQ]=s.useState((()=>{const a=got(now());return{fov:(a.fovscale||100)/100,ws:a.worldscale||1,r:range(a.worldscale||1)}}));s.useEffect((()=>{let was=k;const t=setInterval((()=>{const n=now();if(n!==was){was=n;const a=got(n);setK(n);setQ({fov:(a.fovscale||100)/100,ws:a.worldscale||1,r:range(a.worldscale||1)})}}),1e3);return()=>clearInterval(t)}),[]);const put=o=>window.__native(\"vrAppSet\",Object.assign({app:k},o)),name=k?g.HR.GetAppName(k):\"\";return s.createElement(s.Fragment,null,s.createElement(v.YO,{title:(0,p.we)(\"#Settings_PerApplication_FovScale_Description\"),className:\"SettingsItem\"},s.createElement(\"div\",{className:\"Label\"},(0,p.we)(\"#Settings_PerApplication_FovScale_Label\")),s.createElement(\"div\",{className:\"SubsectionStem Label Resolution\"},s.createElement(\"div\",{className:\"Dimensions\"},name||(0,p.we)(\"#Settings_PerApplication_FovScale_Multiplier\")),s.createElement(\"div\",{className:\"Percentage\"},Math.round(100*q.fov)+\"%\")),s.createElement(\"div\",{className:\"Subsection WithStem\"},s.createElement(v.tE,{min:.5,max:1,step:.01,value:q.fov,onChange:e=>{setQ({...q,fov:e}),put({fovscale:100*e})}}))),s.createElement(v.YO,{title:(0,p.we)(\"#Settings_PerApplication_WorldScale_Description\"),className:\"SettingsItem\"},s.createElement(\"div\",{className:\"Label\"},(0,p.we)(\"#Settings_PerApplication_WorldScale_Label\")),s.createElement(v.xS,{items:[z.Off,z.Fine,z.Normal,z.Extreme].map((e=>({value:e,sLabel:(0,p.we)(\"#Settings_PerApplication_WorldScale_\"+z[e])}))),value:q.r,onChange:e=>{const w=e==z.Off?1:Math.max(N[e].min,Math.min(N[e].max,q.ws));setQ({...q,r:e,ws:w}),put({worldscale:w})}})),q.r!==z.Off&&s.createElement(v.YO,{className:\"SettingsItem\"},s.createElement(\"div\",{className:\"Label\"}),s.createElement(\"div\",{className:\"SubsectionStem Label Resolution\"},s.createElement(\"div\",{className:\"Dimensions\"},(0,p.we)(\"#Settings_PerApplication_WorldScale_Range\",100*N[q.r].min,100*N[q.r].max)),s.createElement(\"div\",{className:\"Percentage\"},Math.round(1e3*q.ws)/10+\"%\")),s.createElement(\"div\",{className:\"Subsection WithStem\"},s.createElement(v.tE,{min:N[q.r].min,max:N[q.r].max,step:N[q.r].step,value:q.ws,detents:[1],onChange:e=>{setQ({...q,ws:e}),put({worldscale:e})}}))))};let G=M=class extends v.yO{constructor(){super(...arguments),this.m_refAppVideoSettingsModal=s.createRef()}render(){"
+   ],
+   [
+    "s.createElement(V,null),s.createElement(v.Al,{name:\"/settings/steamvr/doNotFadeToGrid\"",
+    "s.createElement(V,null),s.createElement(MtScale,null),s.createElement(v.Al,{name:\"/settings/steamvr/doNotFadeToGrid\""
+   ],
+   [
+    "{min:.5,max:1,step:.01,value:this.m_nFovScaleMultiplier,",
+    "{min:.6,max:1.5,step:.01,value:this.m_nFovScaleMultiplier,"
+   ],
+   [
+    "title:(0,p.we)(\"#Settings_PerApplication_FovScale_Description\")",
+    "title:\"How much you see at once: above 100% is wider, below 100% is zoomed in.\""
+   ]
+  ]
+ }
+}

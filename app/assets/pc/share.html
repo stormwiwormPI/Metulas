@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metulas – show this PC in VR</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1016;color:#f2f5f8;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{width:min(560px,100vw - 32px);padding:32px;background:#161d26;border-radius:14px}
+h1{margin:0 0 6px;font-size:26px;font-weight:600}p{margin:0 0 18px;color:#a9b4c0}
+label{display:block;margin-bottom:8px;font-weight:600}
+#code{width:100%;padding:14px;font:600 30px/1 Consolas,monospace;letter-spacing:.45em;text-align:center;color:#fff;background:#0b1016;border:2px solid #3a4654;border-radius:8px}
+#code:focus{outline:none;border-color:#1a9fff}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:8px;font:600 18px/1 inherit;font-family:inherit;color:#fff;background:#1a7fe0;cursor:pointer}
+button:hover{background:#2b90f2}button:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}button:disabled{background:#33404e;cursor:default}
+#stop{background:#3a4654}#stop:hover{background:#4a5868}
+#say{margin:16px 0 0;min-height:24px;color:#ffb0a0}#say.good{color:#8fe0a8}
+video{display:block;width:100%;margin-top:18px;border-radius:8px;background:#000}
+ul{margin:20px 0 0;padding-left:20px;color:#a9b4c0;font-size:14px}li{margin:4px 0}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Show this PC in VR</h1>
+<p>Your screen goes straight to your headset over your own Wi-Fi. Nothing is installed, and nothing goes to the internet.</p>
+<form id="start"><label for="code">Code shown in the headset</label>
+<input id="code" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autofocus required>
+<button id="go">Share my screen</button></form>
+<div id="live" hidden><video id="view" muted autoplay playsinline></video><button id="other" type="button">Share something else</button><button id="stop" type="button">Stop sharing</button></div>
+<p id="say" role="status" aria-live="polite"></p>
+<ul id="tips"><li>Choose <b>Entire screen</b> to use your whole PC, and switch on <b>Also share system audio</b> for sound.</li><li>If your browser asks to connect to devices on your <b>local network</b>, choose <b>Allow</b>.</li>
+<li>Keep this tab open while you use VR. Other windows may cover it.</li><li>Use Chrome or Edge.</li></ul>
+</main><script>
+'use strict';
+const $=i=>document.getElementById(i), say=(t,good)=>{$('say').textContent=t||'';$('say').className=good?'good':''};
+const no={code:'That code isn’t right. Look at the headset and try again.',wait:'Too many wrong codes. Wait half a minute and try again.',taken:'Another tab or PC shows its screen now. Share again to take over.'};
+const lost='The headset can’t be reached. Is the PC screen still open in Metulas? If your browser asked to connect to devices on your local network, choose Allow and try again.';
+// Timers of a covered or hidden page run once a minute at most. Those of a worker keep going, so they do the ticking.
+const beat=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),100)'],{type:'text/javascript'})));
+let ws,opening,stream,enc,conf,run=0,last,lastAt=0,settled=0,n10=0;
+let set={w:1920,rate:16,sound:true},paused=false,wantKey=true,sent=0,acked=0,shown=0,fps=0;
+$('code').value=localStorage.code||'';
+const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
+const code=()=>$('code').value.replace(/\D/g,'');
+// ---- the line to the headset: made as soon as there is a code, and made again by itself when it breaks (the headset slept, a game started)
+function open(){if(ws)return Promise.resolve();if(opening)return opening;const c=code();
+ return opening=new Promise((ok,bad)=>{let w,done=false;const fail=t=>{if(!done){done=true;opening=null;bad(t)}};
+  try{w=new WebSocket('wss://'+location.host+'/ws?code='+c)}catch{fail(lost);return}w.binaryType='arraybuffer';setTimeout(()=>{if(!done){w.close();fail(lost)}},9000);
+  w.onmessage=e=>{const m=JSON.parse(e.data);
+   if(m.t==='ok'){done=true;opening=null;ws=w;localStorage.code=c;sent=acked=0;send({t:'hello',name:pc()});if(stream){send({t:'sharing',name:pc(),again:true});restart()}ok()}
+   else if(m.t==='no'){fail(no[m.why]||'The headset said no.')}
+   else if(m.t==='taken'){ws=null;stop(no.taken)}
+   else if(m.t==='set'){const o=set;set=m;if(o.w!==m.w||o.rate!==m.rate)restart()}
+   else if(m.t==='pause'){paused=m.on;if(!paused){wantKey=true;again()}}
+   else if(m.t==='key'){wantKey=true;again()}else if(m.t==='ack'){acked=m.n}else if(m.t==='bye')stop('The headset closed the PC screen.')};
+  w.onerror=()=>fail(lost);w.onclose=()=>{fail(lost);if(ws===w){ws=null;if(stream)say('Looking for the headset…')}}})}
+const pc=()=>navigator.userAgentData?navigator.userAgentData.platform+' PC':'Your PC';
+function pick(){if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.VideoEncoder)return Promise.reject('This browser can’t share its screen this way. Use Chrome or Edge.');
+ return navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60,max:60},width:{max:3840},height:{max:2160}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:true},systemAudio:'include',surfaceSwitching:'include',selfBrowserSurface:'exclude',monitorTypeSurfaces:'include'})}
+// ---- picture. Starting the packer costs up to a second, so it is only started again when something has been wrong for a while.
+const even=n=>Math.max(16,Math.round(n/2)*2), KINDS=[];for(const c of['avc1.640033','avc1.4D0033','avc1.42E033','vp8'])for(const hw of['prefer-hardware','prefer-software'])if(c!=='vp8'||hw!=='prefer-hardware')KINDS.push([c,hw]);
+let kind=0,small=1,rate=0,src='',busy=false,t0=0,seen=0,slowEnc=0,slowNet=0,badEnc=0,badNet=0,good=0;
+function restart(){src='';again()}
+async function configure(fw,fh){busy=true;const me=run;try{const max=set.rate*1e6;if(!rate||rate>max)rate=max;const k=Math.min(1,set.w*small/fw),w=even(fw*k),h=even(fh*k);let c=null;
+  for(let i=0;i<KINDS.length&&!c;i++){const[codec,hw]=KINDS[(kind+i)%KINDS.length],q={codec,width:w,height:h,bitrate:Math.round(rate),framerate:60,latencyMode:'realtime',hardwareAcceleration:hw,bitrateMode:'variable'};if(codec.startsWith('avc'))q.avc={format:'annexb'};
+   try{if((await VideoEncoder.isConfigSupported(q)).supported){c=q;kind=(kind+i)%KINDS.length}}catch{}}
+  if(!c)throw'This browser can’t pack video.';if(me!==run)return;
+  if(enc&&enc.state!=='closed')enc.close();enc=new VideoEncoder({output:packed,error:e=>{console.warn(e);enc=null;kind++;src=''}});enc.configure(c);conf=c;wantKey=true;src=fw+'x'+fh;t0=performance.now();seen=slowEnc=slowNet=0;
+  send({t:'video',codec:c.codec,w,h,name:pc()})}finally{busy=false}}
+function packed(c){if(!ws||ws.readyState!==1)return;const b=new Uint8Array(6+c.byteLength);b[0]=118;b[1]=c.type==='key'?1:0;new DataView(b.buffer).setUint32(2,Math.floor(c.timestamp/1000)>>>0);c.copyTo(b.subarray(6));ws.send(b);sent++;shown++}
+function frame(f,repeat){ // takes over f
+ if(!repeat){if(last)last.close();last=f.clone();lastAt=performance.now();settled=0}
+ if(paused||!ws||busy){f.close();return}
+ if(src!==f.displayWidth+'x'+f.displayHeight){configure(f.displayWidth,f.displayHeight).then(()=>again()).catch(e=>stop(String(e)));f.close();return}
+ if(!enc||enc.state!=='configured'){src='';f.close();return}
+ seen++;
+ if(enc.encodeQueueSize>3){slowEnc++;f.close();return}
+ if(ws.bufferedAmount>Math.max(1.5e6,rate/16)||sent-acked>36){slowNet++;f.close();return}
+ const g=repeat?new VideoFrame(f,{timestamp:Math.round(performance.now()*1000)}):f;
+ enc.encode(g,{keyFrame:wantKey});wantKey=false;if(g!==f)g.close();f.close()}
+function again(){if(last&&ws)frame(last.clone(),true)}
+function judge(){ // every two seconds: is it the packing or the Wi-Fi that can't keep up?
+ if(performance.now()-t0<3000||seen<30){seen=slowEnc=slowNet=0;return}
+ const e=slowEnc/seen,n=slowNet/seen;seen=slowEnc=slowNet=0;
+ badEnc=e>.12?badEnc+1:0;badNet=n>.12?badNet+1:0;good=e<.02&&n<.02?good+1:0;
+ if(badEnc>1){badEnc=0;if(kind%2===0&&kind<4)kind++;else small=Math.max(.5,small*.75);src=''}
+ else if(badNet>1){badNet=0;if(rate>3e6){rate=Math.max(3e6,rate*.6);src=''}}
+ else if(good>14&&rate<set.rate*1e6){good=0;rate=Math.min(set.rate*1e6,rate*1.5);src=''}}
+beat.onmessage=()=>{n10++;
+ if(ws&&n10%30===0)send({t:'here'});
+ if(stream&&!ws&&!opening&&n10%15===0)open().catch(()=>{});
+ if(n10%20===0&&ws&&stream&&!paused)judge();
+ if(last&&ws&&!paused&&settled<2&&performance.now()-lastAt>120){settled++;again()}      // a still screen: the last picture may wait in the decoder
+ if(n10%10===0){fps=shown;shown=0;if(ws&&stream)say(paused?'Ready. Open the PC screen in the headset to see it.':performance.now()-lastAt>1500?'Showing in your headset. Nothing moves on the screen right now.':'Showing in your headset · '+fps+' pictures per second',true)}};
+async function video(track,me){
+ if(window.MediaStreamTrackProcessor){const r=new MediaStreamTrackProcessor({track,maxBufferSize:3}).readable.getReader();
+  for(;;){const{done,value}=await r.read();if(done||me!==run){value&&value.close();r.cancel().catch(()=>{});return}frame(value)}}
+ const v=$('view');const step=()=>{if(me!==run)return;if(v.videoWidth)frame(new VideoFrame(v,{timestamp:Math.round(performance.now()*1000)}));(v.requestVideoFrameCallback||requestAnimationFrame).call(v.requestVideoFrameCallback?v:window,step)};step()}
+// ---- sound
+let told='';
+function pcm(rateHz,ch,n,get){if(!ws||ws.readyState!==1)return;const k=rateHz+':'+ch;if(k!==told||ws.told!==k){told=ws.told=k;send({t:'audio',rate:rateHz,ch})}if(paused||!set.sound||ws.bufferedAmount>1e6)return;
+ const b=new Uint8Array(2+n*ch*2),d=new DataView(b.buffer);b[0]=97;for(let c=0;c<ch;c++){const x=get(c);for(let i=0;i<n;i++)d.setInt16(2+(i*ch+c)*2,Math.max(-1,Math.min(1,x[i]))*32767,true)}ws.send(b)}
+async function audio(track,me){
+ if(window.MediaStreamTrackProcessor){const r=new MediaStreamTrackProcessor({track}).readable.getReader();
+  for(;;){const{done,value:a}=await r.read();if(done||me!==run){a&&a.close();return}
+   pcm(a.sampleRate,Math.min(2,a.numberOfChannels),a.numberOfFrames,c=>{const x=new Float32Array(a.numberOfFrames);a.copyTo(x,{planeIndex:c,format:'f32-planar'});return x});a.close()}}
+ const x=new AudioContext(),q=x.createMediaStreamSource(new MediaStream([track]));
+ await x.audioWorklet.addModule(URL.createObjectURL(new Blob(["registerProcessor('t',class extends AudioWorkletProcessor{process(i){if(i[0].length)this.port.postMessage(i[0].map(c=>c.slice()));return true}})"],{type:'text/javascript'})));
+ const n=new AudioWorkletNode(x,'t');q.connect(n);n.port.onmessage=e=>{if(me!==run){x.close();return}pcm(x.sampleRate,Math.min(2,e.data.length),e.data[0].length,c=>e.data[c])}}
+// ---- buttons
+function use(s){const old=stream;stream=s;const me=++run;$('view').srcObject=s;$('start').hidden=true;$('tips').hidden=true;$('live').hidden=false;if(old)old.getTracks().forEach(t=>t.stop());send({t:'sharing',name:pc()});src='';wantKey=true;kind=0;small=1;
+ const v=s.getVideoTracks()[0];v.contentHint='motion';v.onended=()=>{if(me===run)stop('You stopped sharing.')};video(v,me).catch(e=>console.warn(e));const a=s.getAudioTracks()[0];if(a)audio(a,me).catch(e=>console.warn(e))}
+function stop(why){run++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(last){last.close();last=null}if(enc&&enc.state!=='closed')enc.close();enc=null;src='';rate=0;send({t:'stop'});$('live').hidden=true;$('start').hidden=false;$('tips').hidden=false;$('go').disabled=false;say(why)}
+$('code').oninput=()=>{if(ws||code().length<4)return;say('');open().then(()=>say('Connected to your headset. Now choose Share my screen.',true)).catch(x=>say(String(x)))};
+// The browser only lets a page share right after a click, so choosing the screen goes first and the headset is called meanwhile.
+$('start').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;const line=open();line.catch(()=>{});let s;try{s=await pick();await line;use(s)}catch(x){if(s)s.getTracks().forEach(t=>t.stop());stop(typeof x==='string'?x:x&&x.name==='NotAllowedError'?'You didn’t choose anything to share.':'Sharing didn’t start: '+(x&&x.message||x))}};
+$('other').onclick=async()=>{try{use(await pick())}catch{}};$('stop').onclick=()=>stop('');
+addEventListener('beforeunload',()=>send({t:'stop'}));
+if(code().length===4)$('code').oninput();
+</script></body></html>

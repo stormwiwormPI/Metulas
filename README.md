@@ -1,11 +1,12 @@
 # Metulas
 
-Made by **stormie** (`@s.edits.storm` on TikTok)
+Made by **stormie** (`@s.edits.storm` on TikTok) — **Open Source (GPL-3.0)**
 
-`Metulas.apk` brings back classic VR home environments and system interfaces — from **Oculus Home 1.0**, **Oculus Rift Core 2.0 (Dash)**, **Quest v1**, **Quest v17**, **Quest v44 Classic**, **v50** and **Meta Quest v57** to **SteamVR on the Steam Frame** — as a standalone VR app running on top of your headset's current system software (plus Phone & VR Box support).
+`Metulas` brings back classic VR home environments and system interfaces — from **Oculus Home 1.0**, **Oculus Rift Core 2.0 (Dash)**, **Quest v1**, **Quest v17**, **Quest v44 Classic**, **v50** and **Meta Quest v57** to **SteamVR on the Steam Frame** — as a standalone open-source VR app running on top of your headset's current system software (plus Phone & VR Box support).
 
 **Supported Headsets:** Quest 1, Quest 2, Quest Pro, Quest 3, Quest 3S (plus Android Phone / VR Box)  
-**Package ID:** `com.stormwiwormpi.metulas`
+**Package ID:** `com.stormwiwormpi.metulas`  
+**License:** [GNU General Public License v3.0](LICENSE)
 
 <p align="center"><img src="screenshots/steamvr.jpg" width="100%" alt="The SteamVR menu with its library, in SteamVR's aurora home"></p>
 
@@ -79,11 +80,65 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
 
 Updating from v12 or v13 keeps your data. Coming from v12, Metulas runs its new setup once.
 
-## Credits
+## Source Code & Building
 
-- The Steam Frame controller models are based on CAD files © 2026 Valve Corporation, released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). They were converted to 3D meshes for Metulas, and the converted models are available under the same license.
-- Metulas is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by Valve, Meta or Oculus. Steam, SteamVR and Steam Frame are trademarks of Valve Corporation; Oculus and Meta Quest are trademarks of Meta Platforms, Inc.
+Metulas is now open source! Contributions, bug reports, and pull requests are welcome.
+
+### Repository Layout
+
+- [`app/`](app/) — Main Android/OpenXR application source:
+  - `app/java/com/stormwiwormpi/metulas/` — Java UI shells, game hosting (`GameHost`), window server (`WindowServer`), browser, store, social/calls, Bluetooth remote, setup, boundary (`Guard`), and SteamVR bridge (`SteamUi`).
+  - `app/cpp/` — Native OpenXR + GLES 3.0 renderer (`main.cpp`), in-game OpenXR overlay shim (`xr_shim.cpp`), guardian/boundary renderer (`guard.h`, `walls.h`), hand/avatar rendering (`hands.h`, `mirror_avatar.h`), and Vulkan SPIR-V FOV warp (`fov_warp_spv.h`).
+  - `app/assets/` — Authored web assets (browser new-tab pages, WebXR runtime shim, and PC screen-share page).
+  - `app/res/`, `app/AndroidManifest.xml`, `app/proguard-rules.pro` — Android manifest, resources, and R8 rules.
+- [`phone_vr/`](phone_vr/) — Built-in Phone / VR Box OpenXR runtime (`phone_xr.cpp`, `GameView.java`).
+- [`games32/`](games32/) — Companion 32-bit (`armeabi-v7a`) helper APK for running 32-bit VR games inside Metulas.
+- [`pc_link/`](pc_link/) — Windows desktop companion (`MetulasPcLink.cs`) for streaming your PC screen into VR.
+- [`tools/`](tools/) — Direct SDK/NDK build scripts (`make_release.py`, `build_release.ps1`, `pack_assets.py`), firmware/environment asset converters, and the Steam Frame UI bridge (`tools/steam_frame/`).
+- [`third_party/`](third_party/) — Open-source dependencies (Khronos OpenXR Loader and Google LiteRT, Apache 2.0).
+
+### Prerequisites
+
+- **Android SDK** (Build-Tools `36.0.0`, platform `android-36.1` or `android-3x`) — set `ANDROID_SDK_ROOT`
+- **Android NDK** (e.g. `27.2.12479018`) — set `ANDROID_NDK_ROOT` / `ANDROID_NDK_HOME`
+- **JDK 17** (or Android Studio JBR) — set `JAVA_HOME` / `METULAS_JAVA`
+- **Python 3** (with `numpy` for fast `m.pak` asset packing)
+
+### Assets Note
+
+Proprietary third-party binary assets (Meta Quest firmware environments, icons, sounds, avatars, setup videos, and Valve's Steam Frame UI files) and signing keystores are intentionally excluded from this repository. To build a full APK locally:
+
+- Supply your own Quest v44 firmware / environment APKs and Steam Frame recovery image, and run the extraction/conversion scripts in [`tools/`](tools/) (`prepare_assets.py`, `prepare_envs.py`, `tools/steam_frame/make_ui.py`), **or**
+- Place an existing `Metulas.apk` in the repository root and run [`tools/make_release.py`](tools/make_release.py) to rebuild native code, Java/R8, `phone_vr`, and `games32` with your changes.
+
+### Build Commands
+
+- **Build APK (Windows, Python pipeline — builds native libs, `phone_vr`, `games32`, Java/R8, and signs):**
+  ```powershell
+  py tools/make_release.py
+  ```
+- **Build APK (Windows PowerShell or Bash direct pipeline):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File tools/build_release.ps1
+  ```
+  ```bash
+  ./build.sh
+  ```
+- **Build Metulas PC Link (Windows, uses built-in .NET Framework `csc.exe`):**
+  ```cmd
+  pc_link\build.cmd
+  ```
+
+## Credits & Third-Party Notices
+
+- **Steam Frame Controller Models:** Based on CAD files © 2026 Valve Corporation, released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Converted to 3D meshes for Metulas using [`tools/steam_frame/`](tools/steam_frame/) and distributed under the same license.
+- **Open-Source Dependencies:**
+  - Khronos OpenXR Loader ([Apache License 2.0](third_party/openxr/LICENSE)) — https://www.khronos.org/openxr/
+  - Google LiteRT / TensorFlow Lite & Android NDK Native App Glue (Apache License 2.0)
+- **Trademark & Affiliation Notice:** Metulas is an independent, unofficial, non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or officially connected with Valve Corporation, Meta Platforms, Inc., Oculus, or SideQuest. Steam, SteamVR, and Steam Frame are trademarks of Valve Corporation; Oculus, Meta, and Meta Quest are trademarks of Meta Platforms, Inc.
 
 ## License
 
-Copyright © 2026 **stormie**. All rights reserved. See [LICENSE](LICENSE) for full end-user license terms, third-party open-source attributions (OpenXR / Android), and trademark disclaimers.
+Copyright © 2026 **stormie** (`@s.edits.storm`).
+
+Metulas's source code is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)**. You may use, study, modify, and redistribute it under the terms of the GPL-3.0 — see [LICENSE](LICENSE) for the full license text. Third-party components in [`third_party/`](third_party/) remain subject to their respective open-source licenses.

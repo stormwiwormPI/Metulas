@@ -1,0 +1,40 @@
+# Signing keys: never commit
+*.keystore
+*.jks
+
+# Built packages, executables, and firmware archives
+*.apk
+*.idsig
+*.exe
+q2_*.zip
+
+# Build output and extracted firmware / third-party UI dumps
+build/
+work/
+work44/
+
+# Extracted binary assets & generated firmware resources (supplied locally at build time)
+app/res_gen/
+app/assets/shim/
+app/assets/env/
+app/assets/setup/
+app/assets/avatar/
+app/assets/avatars/
+app/assets/controllers/
+app/assets/fonts_v57/
+app/assets/menu_previews/
+app/assets/ml/
+app/assets/rift2/
+app/assets/sounds*/
+app/assets/steam/
+app/assets/steamvr/
+app/assets/store/
+app/assets/default_pfp.png
+app/assets/hand_mesh.bin
+app/assets/pinch_arrow.bin
+
+# Python, logs, local settings
+__pycache__/
+*.pyc
+*.log
+.claude/
